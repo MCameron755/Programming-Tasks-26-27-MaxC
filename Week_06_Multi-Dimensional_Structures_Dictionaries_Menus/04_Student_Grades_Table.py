@@ -16,12 +16,34 @@ TODO:
 - Add demonstration code under `if __name__ == "__main__":`
 """
 
-def main():
-    # TODO: Write demonstration/testing code
-    # If you want to delete all the code here and work just with a blank file go ahead, remember anything under the if __name__=="__main__":
-    # will only run if this module is being run directly. So used this subprocedure to carry out testing if it is going to be an imported file.
-    pass
+grades = {
+    "Alice": [80, 85, 90],
+    "Ben": [70, 60, 75]
+}
 
+def compute_class_average(grades):
+    if not grades:
+        print("No students in the class.")
+        return {}
 
-if __name__ == "__main__":
-    main()
+    avgs = {}
+    for student, scores in grades.items():
+        if scores:
+            avgs[student] = sum(scores) / len(scores)
+        else:
+            avgs[student] = 0
+    return avgs
+
+def add_student(grades, name, scores):
+    if name in grades:
+        print(f"Student {name} already exists.")
+    else:
+        grades[name] = scores
+        print(f"Student {name} added.")
+
+def remove_student(grades, name):
+    if name in grades:
+        del grades[name]
+        print(f"Student {name} removed.")
+    else:
+        print(f"Student {name} does not exist.")

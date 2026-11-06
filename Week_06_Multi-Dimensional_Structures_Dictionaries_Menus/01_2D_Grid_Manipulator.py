@@ -11,12 +11,25 @@ TODO:
 - Add demonstration code under `if __name__ == "__main__":`
 """
 
-def main():
-    # TODO: Write demonstration/testing code
-    # If you want to delete all the code here and work just with a blank file go ahead, remember anything under the if __name__=="__main__":
-    # will only run if this module is being run directly. So used this subprocedure to carry out testing if it is going to be an imported file.
-    pass
+class GridResolver:
+    def __init__(self, rows: int, cols: int):
+        self.rows = rows
+        self.cols = cols
+        self.grid = [[0 for _ in range(cols)] for _ in range(rows)]
+        self.display()
 
+    def display(self):
+        for row in self.grid:
+            print(" ".join(map(str, row)))
+        print("-" * (self.cols * 2 - 1))
+
+    def paint(self, row: int, col: int, value: int = 1):
+        if 0 <= row < self.rows and 0 <= col < self.cols:
+            self.grid[row][col] = value
+            self.display()
+        else:
+            print(f"Coordinates ({row}, {col}) are out of bounds.")
 
 if __name__ == "__main__":
-    main()
+    print("Initial Grid: ")
+    resolver = GridResolver(rows=4, cols=5)

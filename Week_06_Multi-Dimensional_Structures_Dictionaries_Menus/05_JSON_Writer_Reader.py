@@ -14,12 +14,16 @@ TODO:
 - Add demonstration code under `if __name__ == "__main__":`
 """
 
-def main():
-    # TODO: Write demonstration/testing code
-    # If you want to delete all the code here and work just with a blank file go ahead, remember anything under the if __name__=="__main__":
-    # will only run if this module is being run directly. So used this subprocedure to carry out testing if it is going to be an imported file.
-    pass
+import json
 
-
-if __name__ == "__main__":
-    main()
+filename = "items.json"
+def collect_items():
+    items = []
+    print("Enter item details (type 'done' to finish):")
+    while True:
+        name = input("Enter item name: ")
+        if name.lower() == 'done':
+            break
+        if not name:
+            print("Name cannot be empty. Please try again.")
+            continue
