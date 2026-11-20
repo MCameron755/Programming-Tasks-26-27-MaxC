@@ -1,5 +1,5 @@
 """
-TASK: 01 Grade Writer 
+TASK: 01 Grade Writer
 
 # Purpose is to write a grade uploading program for csv files
 Ask the user for student names and ages, with a keyword to stop.
@@ -10,12 +10,26 @@ TODO:
 - Add demonstration code under `if __name__ == "__main__":`
 """
 
-def main():
-    # TODO: Write demonstration/testing code
-    # If you want to delete all the code here and work just with a blank file go ahead, remember anything under the if __name__=="__main__":
-    # will only run if this module is being run directly. So used this subprocedure to carry out testing if it is going to be an imported file.
-    pass
+import csv
 
+def main():
+    studentrecords = []
+    while True:
+        name = input("Enter student name or type 'done' to finish: ").strip()
+        if name.lower() == 'done':
+            break
+        age = input("Enter student age: ").strip()
+        studentrecords.append((name, age))
+        print(f"Added record: {name}, {age}")
+    with open("students.txt", "w") as txt_file:
+        txt_file.write("Student Records\n")
+        for name, age in studentrecords:
+            txt_file.write(f"{name}, {age}\n")
+    with open("students.csv", "w", newline='') as csv_file:
+        writer = csv.writer(csv_file)
+        writer.writerow(["Name", "Age"])
+        writer.writerows(studentrecords)
+    print(f"\nSuccessfully wrote {len(studentrecords)} records to students.txt and students.csv")
 
 if __name__ == "__main__":
     main()
